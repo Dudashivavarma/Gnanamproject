@@ -1,0 +1,101 @@
+
+.intro-page {
+  width: 100%;
+  height: 100vh;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-image: url(../assets/img7.jpg); 
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  animation: bgSlide 15s ease-in-out infinite;
+}
+
+.logo-container {
+  position: relative;
+  width: 500px;
+  height: 300px;
+  display: inline-block;
+} 
+
+.logo-text {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: .15em solid none ;
+  width: 0;
+
+  font-family: 'Arial Black', Arial, sans-serif;
+  font-size: 100px;
+  color: green;
+  -webkit-text-stroke: 2px black;
+  text-align: center;
+  letter-spacing: 2px;
+  text-shadow: 8px 2px 8px #bbb;
+  align-items: center;
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+  z-index: 2;
+
+  animation:
+    fadeOutEnglish 3s infinite,
+    typing 1s steps(6,end) forwards,
+    blink-caret .20s step-end infinite;
+}
+
+.logo-text-telugu {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: .15em solid none;
+  width: 0;
+
+  font-family: 'Hindu Guntur', sans-serif;
+  font-weight: 1000;
+  font-style: normal;
+  font-size: 100px;
+  color: green;
+  -webkit-text-stroke: 2px white;
+  text-align: center;
+  letter-spacing: 2px;
+  text-shadow: 8px 2px 8px #bbb;
+
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+  z-index: 2;
+
+  animation:
+    fadeInTelugu 3s infinite,
+    typing 1s steps(8,end) forwards,
+    blink-caret .30s step-end infinite;
+  animation-delay: 3s;
+}
+
+/* Typing effect */
+ @keyframes typing {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+/* Blink caret effect */
+ @keyframes blink-caret {
+  from, to { border-color: transparent; }
+  10%      { border-color: gainsboro; } 
+ } 
+
+/* Fade out english title */
+ @keyframes fadeOutEnglish {
+  from { opacity: 1; }
+  to   { opacity: 0; } 
+ }
+
+/* Fade in telugu title */
+ @keyframes fadeInTelugu {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
