@@ -2,7 +2,6 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
-const GROQ_API_KEY = import.meta.env.GROQ_API_KEY;
 const SYSTEM_PROMPT = `You are Gnanam (జ్ఞానం), an expert AI assistant for Telugu-speaking farmers in Andhra Pradesh and Telangana, India.
 
 You specialize in:
@@ -168,24 +167,26 @@ export default function MainPage() {
         }))
       ];
 
-  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': `Bearer ${GROQ_API_KEY}`,
-  },
-  body: JSON.stringify({
-    model: 'qwen/qwen3.8-27b',
-    messages: apiMessages,
-    max_tokens: 1000,
-    temperature: 0.7,
-  }),
-});
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          messages: apiMessages,
+        }),
+      });
 
       const data = await res.json();
-      console.log('Groq Response:', JSON.stringify(data));
+      console.log('Chat API Response:', JSON.stringify(data));
 
-      if (data.error) throw new Error(data.error.message);
+      if (!res.ok || data.error) {
+        throw new Error(
+          typeof data.error === 'string'
+            ? data.error
+            : data.error?.message || 'Chat request failed'
+        );
+      }
 
       const reply = data.choices?.[0]?.message?.content || 'క్షమించండి, సమాధానం రాలేదు.';
       console.log('Reply:', reply);
